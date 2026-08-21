@@ -1,0 +1,8 @@
+{
+  "name": "SP Cake Studio",
+  "description": "Artisan Cake E-Commerce and Custom Order Studio by SP with photo upload, AI cake concept designer, WhatsApp order dispatch, and live admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

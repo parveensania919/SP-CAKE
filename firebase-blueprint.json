@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "products": {
+      "title": "Cake Products",
+      "description": "Artisan cake catalog with pricing, flavor choices, weights, and customization attributes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "description": { "type": "string" },
+        "ingredients": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "sizes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "flavours": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "isEggless": { "type": "boolean" },
+        "isCustomizable": { "type": "boolean" },
+        "isPhotoCake": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "inStock": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "category", "price", "description", "imageUrl"]
+    },
+    "orders": {
+      "title": "Cake Orders",
+      "description": "Customer orders including customized items, uploaded photos, delivery specifics, and WhatsApp status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "mobile": { "type": "string" },
+            "whatsapp": { "type": "string" },
+            "address": { "type": "string" },
+            "landmark": { "type": "string" },
+            "email": { "type": "string" }
+          },
+          "required": ["name", "mobile", "whatsapp", "address"]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": { "type": "string" },
+              "productName": { "type": "string" },
+              "price": { "type": "number" },
+              "quantity": { "type": "number" },
+              "size": { "type": "string" },
+              "flavour": { "type": "string" },
+              "isEggless": { "type": "boolean" },
+              "cakeMessage": { "type": "string" },
+              "specialInstructions": { "type": "string" },
+              "uploadedImages": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "shape": { "type": "string" },
+              "colorTheme": { "type": "string" },
+              "isCustomCake": { "type": "boolean" }
+            }
+          }
+        },
+        "deliveryDate": { "type": "string" },
+        "deliveryTime": { "type": "string" },
+        "orderNotes": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Confirmed", "Preparing", "Ready", "Out for Delivery", "Delivered", "Cancelled"]
+        },
+        "paymentMethod": { "type": "string" },
+        "whatsappSentTo": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["customer", "items", "deliveryDate", "totalAmount", "status"]
+    }
+  }
+}
